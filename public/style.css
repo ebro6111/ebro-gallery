@@ -1,0 +1,22 @@
+html { scroll-behavior: smooth; }
+body { background-color: rgb(243, 243, 236); }
+section { scroll-margin-top: 100px; }
+.navbar-brand { 
+    font-size: 40px; 
+    font-weight: 900; 
+    font-style: italic;
+     color: cyan; }
+.nav-link { font-size: 22px;
+     font-weight: 800;
+      font-style: italic; }
+.min-vh-100 { background-color: rgb(46, 45, 45); }
+.img-fluid { box-shadow: 1px 3px 10px black; }
+.card {
+     border: 2px solid rgb(42, 42, 42); 
+    transition: 0.5s; }
+.card:hover { 
+    transform: translateY(-3px);
+     box-shadow: 2px 3px 10px rgb(54, 54, 61); }
+.card-img-top { 
+    height: 200px; object-fit: cover; 
+    cursor: pointer; }
