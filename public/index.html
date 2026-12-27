@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ebro Gallery</title>
+  <link rel="stylesheet" href="/bootstrap/bootstrap-5.3.8-dist/css/bootstrap.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg bg-dark navbar-dark fixed-top">
+    <div class="container">
+      <a href="#" class="navbar-brand">ebroGallery</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a href="#home" class="nav-link">Home</a></li>
+          <li class="nav-item"><a href="#gallery-section" class="nav-link">Gallery</a></li>
+          <li class="nav-item"><a href="#about" class="nav-link">About</a></li>
+          <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section id="home" class="min-vh-100 d-flex align-items-center">
+    <div class="container">
+      <div class="row g-4 align-items-center text-center">
+        <div class="col-12 col-lg-6">
+          <h1 class="fs-1 fw-bold text-success fst-italic">My Image Gallery</h1>
+          <p class="fs-5 text-primary fst-italic">Explore our collection of cats, tigers and lions.</p>
+          <a href="#gallery-section" class="btn btn-outline-success text-warning">Read More</a>
+        </div>
+        <div class="col-12 col-lg-6">
+          <img id="heroImage" alt="Gallery" class="img-fluid rounded">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery-section" class="my-5">
+    <div class="container">
+      <h2 class="fs-1 fw-bold text-center text-success fst-italic mb-4">Our Gallery</h2>
+      <div class="d-flex flex-wrap justify-content-between gap-2 mb-4">
+        <div id="filters" class="d-flex flex-wrap gap-2"></div>
+        <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#addModal">Add image</button>
+      </div>
+      <p id="message" class="alert alert-info d-none"></p>
+      <div id="grid" class="row g-4"></div>
+    </div>
+  </section>
+
+  <section id="about" class="py-5 bg-light">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-12 col-lg-5">
+          <img id="aboutImage" alt="About" class="img-fluid rounded">
+        </div>
+        <div class="col-12 col-lg-7">
+          <h2 class="fw-bold text-success fst-italic">About Our Gallery</h2>
+          <p class="fs-5 text-secondary">EbroGallery is a responsive image gallery that works on mobile, tablet and desktop.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="my-5">
+    <div class="container">
+      <h2 class="fs-1 fw-bold text-center text-success fst-italic mb-4">Contact Us</h2>
+      <div class="row g-4">
+        <div class="col-12 col-lg-4">
+          <p><i class="bi bi-telephone-fill text-success"></i> 09140793</p>
+          <p><i class="bi bi-envelope-fill text-success"></i> your-email@example.com</p>
+          <p><i class="bi bi-geo-alt-fill text-success"></i> Dessie</p>
+        </div>
+        <form id="contactForm" class="col-12 col-lg-8">
+          <input type="text" class="form-control mb-3" placeholder="Name" required>
+          <input type="email" class="form-control mb-3" placeholder="Email" required>
+          <textarea class="form-control mb-3" rows="3" placeholder="Message" required></textarea>
+          <button type="submit" class="btn btn-primary w-100">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-dark text-light text-center py-4">
+    <div class="d-flex justify-content-center gap-3 fs-3">
+      <a href="https://t.me/ebro6111"><i class="bi bi-telegram"></i></a>
+      <a href="https://www.linkedin.com/in/ebrahim-muhye-03514638b"><i class="bi bi-linkedin"></i></a>
+      <a href="https://www.instagram.com/ebromuhye4" class="text-danger"><i class="bi bi-instagram"></i></a>
+    </div>
+    <p class="mb-0 mt-3">© 2026 ebroGallery</p>
+  </footer>
+
+  <div class="modal fade" id="viewerModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="viewerTitle"></h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body text-center">
+          <img id="viewerImage" class="img-fluid rounded" alt="">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="addModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <form id="addForm" class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Add image</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <input name="title" class="form-control mb-3" placeholder="Title" required>
+          <input name="category" class="form-control mb-3" placeholder="Cat, Tiger or Lion" required>
+          <input name="image_url" type="url" class="form-control" placeholder="https://..." required>
+          <p id="addError" class="text-danger mt-2 mb-0"></p>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-success">Add image</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/bootstrap/bootstrap-5.3.8-dist/js/bootstrap.bundle.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
