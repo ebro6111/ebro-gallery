@@ -50,7 +50,11 @@
       <h2 class="fs-1 fw-bold text-center text-success fst-italic mb-4">Our Gallery</h2>
       <input id="search" type="search" class="form-control mb-3" placeholder="Search image title ...">
       <div class="d-flex flex-wrap justify-content-between gap-2 mb-4">
-        <div id="filters" class="d-flex flex-wrap gap-2"></div>
+       <div id="filters" class="d-flex flex-wrap gap-2"></div>
+        <div class="d-flex gap-2">
+          <button id="favBtn" class="btn btn-outline-danger">❤️ Favorites</button>
+          <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#addModal">Add image</button>
+        </div>
         <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#addModal">Add image</button>
       </div>
       <p id="message" class="alert alert-info d-none"></p>
@@ -80,6 +84,8 @@
           <li>Click an image to see a larger view.</li>
           <li>Add a new image using its web address.</li>
           <li>Delete images you no longer want.</li>
+           <li>Search images by name.</li>
+          <li>Mark your favorite images.</li>
         </ul>
         <h5 class="fw-bold">How it is built</h5>
         <p class="text-secondary mb-0">

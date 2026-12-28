@@ -5,6 +5,8 @@ const FALLBACK = 'data:image/svg+xml,' + encodeURIComponent(
 
 const $ = id => document.getElementById(id);
 let activeCategory = '';
+let onlyFavorites = false;
+const favorites = new Set(JSON.parse(localStorage.getItem('favorites') || '[]'));
 let editingId = null;
 
 function setImage(img, url, alt) {
@@ -64,6 +66,14 @@ edit.onclick = () => editImage(item);
 
 body.append(el('h5', 'card-title text-success', item.title), edit, del);
 
+ const fav = el('button', 'btn btn-light btn-sm ms-2', favorites.has(item.id) ? '❤️' : '🤍');
+  fav.onclick = () => {
+    favorites.has(item.id) ? favorites.delete(item.id) : favorites.add(item.id);
+    localStorage.setItem('favorites', JSON.stringify([...favorites]));
+    load();
+  };
+  body.append(fav);
+
   card.append(img, body);
   col.append(card);
   return col;
@@ -85,14 +95,16 @@ async function load() {
     setImage($('heroImage'), site('gallery')?.image_url, 'Gallery');
     setImage($('aboutImage'), site('album')?.image_url, 'About');
 
-    const photos = all.filter(i => i.category !== 'Site');
+   const photos = all.filter(i => i.category !== 'Site');
     renderFilters([...new Set(photos.map(i => i.category))]);
 
     const items = activeCategory
       ? await api(`/api/images?category=${encodeURIComponent(activeCategory)}`)
       : photos;
     const query = $('search').value.trim().toLowerCase();
-    const found = items.filter(i => i.title.toLowerCase().includes(query));
+    
+    const found = items.filter(i => i.title.toLowerCase().includes(query) &&
+      (!onlyFavorites || favorites.has(i.id)));
     $('grid').replaceChildren(...found.map(createCard));
     showMessage(found.length ? '' : 'No images found.');
   } catch (err) {
@@ -143,4 +155,11 @@ $('addModal').addEventListener('hidden.bs.modal', () => {
   form.querySelector('[type="submit"]').textContent = 'Add image';
 });
 $('search').addEventListener('input', load);
+
+$('favBtn').addEventListener('click', () => {
+  onlyFavorites = !onlyFavorites;
+  $('favBtn').classList.toggle('active', onlyFavorites);
+  load();
+});
+
 load();
