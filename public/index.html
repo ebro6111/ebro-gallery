@@ -27,18 +27,22 @@
   </nav>
 
   <section id="home" class="min-vh-100 d-flex align-items-center">
-    <div class="container">
-      <div class="row g-4 align-items-center text-center">
-        <div class="col-12 col-lg-6">
-          <h1 class="fs-1 fw-bold text-success fst-italic">My Image Gallery</h1>
-          <p class="fs-5 text-primary fst-italic">Explore our collection of cats, tigers and lions.</p>
-          <a href="#gallery-section" class="btn btn-outline-success text-warning">Read More</a>
-        </div>
-        <div class="col-12 col-lg-6">
-          <img id="heroImage" alt="Gallery" class="img-fluid rounded">
-        </div>
+       <div class="container">
+    <div class="row g-4 align-items-center text-center">
+      <div class="col-12 col-lg-6">
+        <h1 class="fs-1 fw-bold text-success fst-italic">My Image Gallery</h1>
+        <p class="fs-5 text-light">
+          Discover the beauty of the cat family. Explore pictures of playful cats,
+          powerful tigers and majestic lions, filter them by category, and add
+          your own favorites to the collection.
+        </p>
+        <a href="#gallery-section" class="btn btn-success">Explore Gallery</a>
+      </div>
+      <div class="col-12 col-lg-6">
+        <img id="heroImage" alt="Gallery" class="img-fluid rounded">
       </div>
     </div>
+  </div>
   </section>
 
   <section id="gallery-section" class="my-5">
@@ -54,17 +58,37 @@
   </section>
 
   <section id="about" class="py-5 bg-light">
-    <div class="container">
-      <div class="row g-4 align-items-center">
-        <div class="col-12 col-lg-5">
-          <img id="aboutImage" alt="About" class="img-fluid rounded">
-        </div>
-        <div class="col-12 col-lg-7">
-          <h2 class="fw-bold text-success fst-italic">About Our Gallery</h2>
-          <p class="fs-5 text-secondary">EbroGallery is a responsive image gallery that works on mobile, tablet and desktop.</p>
-        </div>
+     <div class="container">
+    <h2 class="fs-1 fw-bold text-center text-success fst-italic mb-4">About Our Gallery</h2>
+    <div class="row g-4 align-items-center">
+      <div class="col-12 col-lg-5">
+        <img id="aboutImage" alt="About" class="img-fluid rounded">
+      </div>
+      <div class="col-12 col-lg-7">
+        <h3 class="fw-bold text-success">Welcome to EbroGallery</h3>
+        <p class="text-secondary">
+          EbroGallery is a full-stack web application that brings together images
+          of three members of the cat family: cats, tigers and lions. It began as
+          a simple static website and grew into a dynamic gallery where the
+          pictures are stored in a database.
+        </p>
+        <h5 class="fw-bold">What you can do</h5>
+        <ul class="text-secondary">
+          <li>Browse images on a phone, tablet or computer.</li>
+          <li>Filter the gallery by Cat, Tiger or Lion.</li>
+          <li>Click an image to see a larger view.</li>
+          <li>Add a new image using its web address.</li>
+          <li>Delete images you no longer want.</li>
+        </ul>
+        <h5 class="fw-bold">How it is built</h5>
+        <p class="text-secondary mb-0">
+          The interface uses HTML, CSS, JavaScript and Bootstrap 5. The server is
+          built with Node.js and Express, and MySQL stores the image titles,
+          categories and links.
+        </p>
       </div>
     </div>
+  </div>
   </section>
 
   <section id="contact" class="my-5">
