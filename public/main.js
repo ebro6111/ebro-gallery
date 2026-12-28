@@ -91,8 +91,10 @@ async function load() {
     const items = activeCategory
       ? await api(`/api/images?category=${encodeURIComponent(activeCategory)}`)
       : photos;
-    $('grid').replaceChildren(...items.map(createCard));
-    showMessage(items.length ? '' : 'No images found.');
+    const query = $('search').value.trim().toLowerCase();
+    const found = items.filter(i => i.title.toLowerCase().includes(query));
+    $('grid').replaceChildren(...found.map(createCard));
+    showMessage(found.length ? '' : 'No images found.');
   } catch (err) {
     showMessage(err.message);
   }
@@ -140,5 +142,5 @@ $('addModal').addEventListener('hidden.bs.modal', () => {
   form.querySelector('.modal-title').textContent = 'Add image';
   form.querySelector('[type="submit"]').textContent = 'Add image';
 });
-
+$('search').addEventListener('input', load);
 load();
